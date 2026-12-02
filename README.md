@@ -1,52 +1,84 @@
 
-# SNT C.O.D.E.X.
+<p align="center">
+  <img src="./logo.webp" width="100%" alt="SNT C.O.D.E.X.">
+</p>
 
-### Intelligente Dokumentenverwaltung für Windows
+<h3 align="center">
+  Intelligente Dokumentenverwaltung für Windows
+</h3>
 
-**Lokal. Intelligent. Unabhängig.**
+<p align="center">
+  <strong>Lokal. Intelligent. Unabhängig.</strong>
+</p>
 
 ---
 
 ## Über SNT C.O.D.E.X.
 
-SNT C.O.D.E.X. ist eine KI-gestützte Dokumentenverwaltung
-für Windows, die darauf ausgelegt ist, den digitalen
-Dokumentenalltag zu vereinfachen.
+SNT C.O.D.E.X. ist eine KI-gestützte Dokumentenverwaltung für Windows, die darauf ausgelegt ist, den digitalen Dokumentenalltag zu vereinfachen.
+
+Dokumente werden intelligent analysiert, automatisch benannt, klassifiziert und strukturiert archiviert.
+
+Das Ziel ist eine übersichtliche, intuitive und datenschutzorientierte Dokumentenverwaltung ohne Abhängigkeit von externen KI-Diensten.
 
 ## Funktionen
 
 - Automatische Dokumentenerkennung
-- Intelligente Dokumentenanalyse
-- Automatische Dateibenennung
-- Dokumentenklassifizierung
+- KI-gestützte Dokumentenanalyse
+- Intelligente Dateibenennung
+- Automatische Dokumentenklassifizierung
 - Strukturierte Archivierung
 - Intelligente Dokumentensuche
 - Lokale KI-Verarbeitung
 
-## Datenschutz
+## Datenschutz und Unabhängigkeit
 
-Die Verarbeitung der Dokumente erfolgt lokal auf
-dem eigenen Rechner.
+Deine Dokumente gehören dir.
 
-## Screenshots
+SNT C.O.D.E.X. setzt auf lokale Dokumentenverarbeitung und lokale künstliche Intelligenz.
 
-In Vorbereitung.
+- Lokale Dokumentenanalyse
+- Keine Cloud-Pflicht
+- Keine Übertragung von Dokumenten an externe KI-Dienste
+- Kontrolle über die eigenen Dokumente
+
+## Benutzeroberfläche
+
+Screenshots und weitere Einblicke folgen.
 
 ## Systemvoraussetzungen
 
-In Vorbereitung.
+| Komponente | Voraussetzung |
+| --- | --- |
+| Betriebssystem | Windows |
+| Arbeitsspeicher | In Vorbereitung |
+| Speicherplatz | In Vorbereitung |
+| Prozessor | In Vorbereitung |
 
 ## Download
 
-Derzeit noch nicht öffentlich verfügbar.
+SNT C.O.D.E.X. ist derzeit noch nicht öffentlich verfügbar.
+
+Zukünftige Programmversionen und Updates werden über den Release-Bereich bereitgestellt.
 
 ## Entwicklungsstand
 
-SNT C.O.D.E.X. befindet sich in der Entwicklungs-
-und Testphase.
+**Status: Entwicklungs- und Testphase**
+
+SNT C.O.D.E.X. wird kontinuierlich weiterentwickelt und verbessert.
+
+Eine geschlossene Beta-Phase ist vorgesehen.
+
+## Lizenz und Urheberrecht
+
+SNT C.O.D.E.X. ist proprietäre Software.
+
+Der Quellcode wird nicht öffentlich bereitgestellt.
 
 ---
 
-© 2026 SNT C.O.D.E.X. – Alle Rechte vorbehalten.
-
-Der Quellcode ist nicht öffentlich zugänglich.
+<p align="center">
+  <strong>SNT C.O.D.E.X.</strong><br>
+  Lokal. Intelligent. Unabhängig.<br><br>
+  © 2026 – Alle Rechte vorbehalten.
+</p>
