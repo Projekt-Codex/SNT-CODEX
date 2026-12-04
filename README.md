@@ -85,6 +85,15 @@ KI-Vorschläge müssen vor der Archivierung geprüft werden.
 
 Eine geschlossene Beta-Phase ist vorgesehen.
 
+## Fremdsoftware und Quellen
+
+Die zu den Codex-Setups gehörenden Fremdquellen, Lizenztexte
+und Hinweise stehen unter [Fremdquellen v1.0](https://github.com/Projekt-Codex/SNT-CODEX/releases/tag/fremdquellen-v1.0).
+
+Dieser Quellenstand wird für weitere Codex-Versionen
+wiederverwendet, solange die enthaltenen Fremdkomponenten
+unverändert bleiben.
+
 ## Lizenz und Fremdkomponenten
 
 SNT C.O.D.E.X. ist proprietäre Software. Der eigene
