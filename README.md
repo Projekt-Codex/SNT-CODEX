@@ -1,10 +1,9 @@
-
 <p align="center">
   <img src="./logo.png" width="100%" alt="SNT C.O.D.E.X.">
 </p>
 
 <h3 align="center">
-  Intelligente Dokumentenverwaltung für Windows
+  Lokale, KI-gestützte Dokumentenverwaltung für Windows
 </h3>
 
 <p align="center">
@@ -15,32 +14,45 @@
 
 ## Über SNT C.O.D.E.X.
 
-SNT C.O.D.E.X. ist eine KI-gestützte Dokumentenverwaltung für Windows, die darauf ausgelegt ist, den digitalen Dokumentenalltag zu vereinfachen.
+PDFs sammeln, prüfen, sinnvoll ablegen und später wiederfinden:
+SNT C.O.D.E.X. unterstützt dich dabei, deinen digitalen
+Dokumentenalltag zu organisieren.
 
-Dokumente werden intelligent analysiert, automatisch benannt, klassifiziert und strukturiert archiviert.
+Die lokale KI analysiert Dokumente und schlägt passende Angaben,
+Dateinamen und Ablageorte vor. Du prüfst die Ergebnisse und
+entscheidest, was archiviert wird.
 
-Das Ziel ist eine übersichtliche, intuitive und datenschutzorientierte Dokumentenverwaltung ohne Abhängigkeit von externen KI-Diensten.
+Dein Archiv bleibt eine nachvollziehbare Ordnerstruktur mit
+direkt zugänglichen PDF-Dateien.
 
 ## Funktionen
 
-- Automatische Dokumentenerkennung
-- KI-gestützte Dokumentenanalyse
-- Intelligente Dateibenennung
-- Automatische Dokumentenklassifizierung
-- Strukturierte Archivierung
-- Intelligente Dokumentensuche
-- Lokale KI-Verarbeitung
+- PDFs importieren oder direkt mit einem Scanner erfassen
+- Handy-Scans über den integrierten oder einen vorhandenen Scanserver übernehmen
+- PDF-Text auslesen und gescannte Dokumente per OCR erkennen
+- Dokumente mit lokaler KI analysieren und klassifizieren
+- Vorschläge für Dateinamen und Ablageorte prüfen und übernehmen
+- Dokumente Personen und Archivbereichen zuordnen
+- Im Archiv nach Dokumentangaben und erkanntem Text suchen
+- Über den Archivchat passende Dokumente mit verlinkten Belegen finden
+- Mögliche Duplikate erkennen und vor der Ablage prüfen
+- Das Archiv sichern und Sicherungsstände wiederherstellen
 
 ## Datenschutz und Unabhängigkeit
 
 Deine Dokumente gehören dir.
 
-SNT C.O.D.E.X. setzt auf lokale Dokumentenverarbeitung und lokale künstliche Intelligenz.
+SNT C.O.D.E.X. verarbeitet Dokumente lokal und verwendet lokale
+KI-Modelle. Für die Dokumentenanalyse ist kein externer
+KI-Cloud-Dienst erforderlich.
 
-- Lokale Dokumentenanalyse
-- Keine Cloud-Pflicht
+- Keine Cloud-Pflicht für die Dokumentenverarbeitung
 - Keine Übertragung von Dokumenten an externe KI-Dienste
-- Kontrolle über die eigenen Dokumente
+- Dokumentenarchiv getrennt vom Programm
+- Direkter Zugriff auf die eigenen PDF-Dateien
+
+Für Modell-Downloads und die freiwillige Suche nach
+Programmupdates werden Internetverbindungen verwendet.
 
 ## Benutzeroberfläche
 
@@ -48,37 +60,46 @@ Screenshots und weitere Einblicke folgen.
 
 ## Systemvoraussetzungen
 
-| Komponente | Voraussetzung |
-| --- | --- |
-| Betriebssystem | Windows |
-| Arbeitsspeicher | In Vorbereitung |
-| Speicherplatz | In Vorbereitung |
-| Prozessor | In Vorbereitung |
+SNT C.O.D.E.X. wird für Windows mit 64-Bit-Unterstützung entwickelt.
+
+Der benötigte Arbeitsspeicher, freie Speicherplatz und die
+Geschwindigkeit hängen insbesondere vom verwendeten KI-Modell ab.
+Belastbare Mindestanforderungen werden nach weiteren Praxistests
+ergänzt.
 
 ## Download
 
-SNT C.O.D.E.X. ist derzeit noch nicht öffentlich verfügbar.
+SNT C.O.D.E.X. befindet sich derzeit in einer nicht öffentlichen
+Testphase.
 
-Zukünftige Programmversionen und Updates werden über den Release-Bereich bereitgestellt.
+Freigegebene Installationsdateien und Versionshinweise werden
+künftig unter [Releases](https://github.com/Projekt-Codex/SNT-CODEX/releases)
+bereitgestellt.
 
 ## Entwicklungsstand
 
-**Status: Entwicklungs- und Testphase**
+**Status: Alpha – Entwicklungs- und Testphase**
 
-SNT C.O.D.E.X. wird kontinuierlich weiterentwickelt und verbessert.
+SNT C.O.D.E.X. wird kontinuierlich weiterentwickelt.
+KI-Vorschläge müssen vor der Archivierung geprüft werden.
 
 Eine geschlossene Beta-Phase ist vorgesehen.
 
-## Lizenz und Urheberrecht
+## Lizenz und Fremdkomponenten
 
-SNT C.O.D.E.X. ist proprietäre Software.
+SNT C.O.D.E.X. ist proprietäre Software. Der eigene
+Programmquellcode wird nicht öffentlich bereitgestellt.
 
-Der Quellcode wird nicht öffentlich bereitgestellt.
+Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
+
+Enthaltene Drittanbieterkomponenten unterliegen ihren jeweiligen
+Lizenzen. Zugehörige Lizenztexte, Urheberrechtshinweise und
+Informationen zu den Fremdquellen werden separat bereitgestellt.
 
 ---
 
 <p align="center">
   <strong>SNT C.O.D.E.X.</strong><br>
   Lokal. Intelligent. Unabhängig.<br><br>
-  © 2026 – Alle Rechte vorbehalten.
+  © 2026 – Alle Rechte am eigenen Programm vorbehalten.
 </p>
