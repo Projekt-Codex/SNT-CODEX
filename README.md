@@ -110,8 +110,7 @@ unverändert bleiben.
 
 ## Lizenz und Fremdkomponenten
 
-SNT C.O.D.E.X. ist proprietäre Software. Der eigene
-Programmquellcode wird nicht öffentlich bereitgestellt.
+Der eigene Programmquellcode wird nicht öffentlich bereitgestellt.
 
 Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
 
