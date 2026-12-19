@@ -27,8 +27,6 @@ Also habe ich angefangen, selbst daran zu basteln. Die KI macht
 Vorschläge, die ich von Hand prüfe. Das Archiv bleibt eine normale
 Ordnerstruktur mit direkt zugänglichen PDFs.
 
-Ein Hobbyprojekt, das beim Ausprobieren und im Alltag weiterwächst.
-
 ## Funktionen
 
 - Dokumentenerfassung – Direkt über den Scanner, per Smartphone oder durch den Import vorhandener PDF-Dateien.
