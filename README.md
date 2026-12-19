@@ -29,20 +29,20 @@ Ordnerstruktur mit direkt zugänglichen PDFs.
 
 ## Funktionen
 
-- Dokumentenerfassung – Direkt über den Scanner, per Smartphone oder durch den Import vorhandener PDF-Dateien.
-- Texterkennung (OCR) – Automatische Texterkennung für eingescannte Dokumente.
-- Lokale KI – Analyse und Klassifizierung von Dokumenten auf dem eigenen Rechner.
-- Intelligente Ablage – Vorschläge für Dateinamen und Ablageorte mit manueller Freigabe.
-- Archivverwaltung – Zuordnung von Dokumenten zu Personen und individuellen Archivbereichen.
-- Volltextsuche – Durchsuchen von Dokumenten und deren Inhalten.
-- Archivchat – Fragen zum eigenen Archiv stellen und Antworten mit verlinkten Quellen erhalten.
-- Duplikaterkennung – Prüfung auf bereits vorhandene Dokumente vor der Archivierung.
-- Datensicherung – Sichern und Wiederherstellen des Archivs.
-  
+- **Dokumentenerfassung** – Direkt über den Scanner, per Smartphone oder durch den Import vorhandener PDF-Dateien.
+- **Texterkennung (OCR)** – Automatische Texterkennung für eingescannte Dokumente.
+- **Lokale KI** – Analyse und Klassifizierung von Dokumenten auf dem eigenen Rechner.
+- **Intelligente Ablage** – Vorschläge für Dateinamen und Ablageorte mit manueller Freigabe.
+- **Archivverwaltung** – Zuordnung von Dokumenten zu Personen und individuellen Archivbereichen.
+- **Volltextsuche** – Durchsuchen von Dokumenten und deren Inhalten.
+- **Archivchat** – Fragen zum eigenen Archiv stellen und Antworten mit verlinkten Quellen erhalten.
+- **Duplikaterkennung** – Prüfung auf bereits vorhandene Dokumente vor der Archivierung.
+- **Datensicherung** – Sichern und Wiederherstellen des Archivs.
+
 ## Lokale Verarbeitung und eigene Dateien
 
 Die Dokumentenverarbeitung erfolgt lokal. Auch die KI-Modelle
-für die Analyse laufen auf dem eigenen Rechner; ein externer
+für die Analyse laufen auf dem eigenen Rechner. Ein externer
 KI-Cloud-Dienst ist dafür nicht erforderlich.
 
 - Keine Cloud-Pflicht für die Dokumentenverarbeitung
@@ -58,7 +58,23 @@ Handy-Scans werden über den eingerichteten Scanserver übertragen.
 
 Screenshots der verschiedenen Oberflächen folgen.
 
-## Systemvoraussetzungen
+## Download
+
+Aktuelle Testversionen und die zugehörigen Versionshinweise
+findest du unter [Releases](https://github.com/Projekt-Codex/SNT-CODEX/releases).
+
+## Entwicklungsstand
+
+SNT C.O.D.E.X. befindet sich aktuell in der **Alpha-Phase**.
+Das Projekt wächst mit der täglichen Nutzung, neuen Ideen und
+den Erfahrungen aus der Praxis.
+
+Fehlermeldungen, Anregungen und Verbesserungsvorschläge sind jederzeit willkommen.
+
+---
+
+<details>
+<summary><strong>Systemvoraussetzungen</strong></summary>
 
 SNT C.O.D.E.X. wird für Windows mit 64-Bit-Unterstützung entwickelt.
 
@@ -69,24 +85,21 @@ und der vorhandenen Hardware ab.
 Belastbare Mindestanforderungen werden nach weiteren Praxistests
 ergänzt.
 
-## Download
+</details>
 
-Aktuelle Testversionen und die zugehörigen Versionshinweise
-findest du unter [Releases](https://github.com/Projekt-Codex/SNT-CODEX/releases).
+<details>
+<summary><strong>Lizenz und Drittanbieterkomponenten</strong></summary>
 
-## Entwicklungsstand
+Der Quellcode von SNT C.O.D.E.X. wird nicht öffentlich bereitgestellt.
+Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
 
-SNT C.O.D.E.X. befindet sich aktuell in der Alpha-Phase. Das Projekt wächst mit der täglichen Nutzung, neuen Ideen und den Erfahrungen aus der Praxis.
+Enthaltene Drittanbieterkomponenten unterliegen ihren jeweiligen
+Lizenzen. Die zugehörigen Lizenztexte und Urheberrechtshinweise
+werden mitgeliefert.
 
-Fehlermeldungen, Anregungen und Verbesserungsvorschläge sind jederzeit willkommen.
+Die entsprechenden Fremdquellen, Lizenztexte und Hinweise stehen
+unter [Fremdquellen v1.0](https://github.com/Projekt-Codex/SNT-CODEX/releases/tag/fremdquellen-v1.0)
+zur Verfügung. Dieser Quellenstand gilt für alle Versionen mit
+unveränderten Drittanbieterkomponenten.
 
-## Lizenz und Drittanbieterkomponenten
-
-Der Quellcode von SNT C.O.D.E.X. wird nicht öffentlich bereitgestellt. Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
-
-Enthaltene Drittanbieterkomponenten unterliegen ihren jeweiligen Lizenzen. Die zugehörigen Lizenztexte und Urheberrechtshinweise werden mitgeliefert.
-
-Die entsprechenden Fremdquellen, Lizenztexte und Hinweise stehen unter [Fremdquellen v1.0](https://github.com/Projekt-Codex/SNT-CODEX/releases/tag/fremdquellen-v1.0) zur Verfügung. Dieser Quellenstand gilt für alle Versionen mit unveränderten Drittanbieterkomponenten.
-
-
-
+</details>
