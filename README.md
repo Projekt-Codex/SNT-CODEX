@@ -33,16 +33,16 @@ Ein Hobbyprojekt, das beim Ausprobieren und im Alltag weiterwächst.
 
 Folgende Möglichkeiten sind bisher eingebaut:
 
-- PDFs importieren oder direkt mit einem Scanner erfassen
-- Handy-Scans über den integrierten oder einen vorhandenen Scanserver übernehmen
-- PDF-Text auslesen und gescannte Dokumente per OCR erkennen
-- Dokumente mit lokaler KI analysieren und klassifizieren
-- Vorschläge für Dateinamen und Ablageorte prüfen und übernehmen
-- Dokumente Personen und Archivbereichen zuordnen
-- Im Archiv nach Dokumentangaben und erkanntem Text suchen
-- Über den Archivchat Dokumente mit verlinkten Belegen finden
-- Mögliche Duplikate erkennen und vor der Ablage prüfen
-- Das Archiv sichern und Sicherungsstände wiederherstellen
+- Dokumentenerfassung – Direkt über den Scanner oder durch Import vorhandener PDF-Dateien.
+- Mobiles Scannen – Dokumente mit dem Smartphone erfassen und an SNT C.O.D.E.X. übertragen.
+- Texterkennung (OCR) – Automatische Erkennung von Textinhalten eingescannter Dokumente.
+- Lokale KI – Analyse und Klassifizierung von Dokumenten auf dem eigenen Rechner.
+- Intelligente Ablage – Vorschläge für Dateinamen und passende Archivordner.
+- Personenverwaltung – Zuordnung von Dokumenten zu Personen und Archivbereichen.
+- Volltextsuche – Durchsuchen der archivierten Dokumente und ihrer Inhalte.
+- Archivchat – Fragen zum eigenen Archiv stellen und passende Dokumente als Quellen erhalten.
+- Duplikaterkennung – Überprüfung auf bereits vorhandene Dokumente vor der Ablage.
+- Datensicherung – Sichern und Wiederherstellen des eigenen Archivs.
 
 ## Lokale Verarbeitung und eigene Dateien
 
