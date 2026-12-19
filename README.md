@@ -74,36 +74,19 @@ ergänzt.
 Aktuelle Testversionen und die zugehörigen Versionshinweise
 findest du unter [Releases](https://github.com/Projekt-Codex/SNT-CODEX/releases).
 
-Wer das Projekt ausprobieren möchte, sollte den unten
-beschriebenen Entwicklungsstand berücksichtigen.
-
 ## Entwicklungsstand
 
 SNT C.O.D.E.X. befindet sich aktuell in der Alpha-Phase. Das Projekt wächst mit der täglichen Nutzung, neuen Ideen und den Erfahrungen aus der Praxis.
 
 Fehlermeldungen, Anregungen und Verbesserungsvorschläge sind jederzeit willkommen.
 
-## Fremdsoftware und Quellen
+## Lizenz und Drittanbieterkomponenten
 
-Das Projekt verwendet verschiedene Drittanbieterkomponenten.
+Der Quellcode von SNT C.O.D.E.X. wird nicht öffentlich bereitgestellt. Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
 
-Die zu den Codex-Setups gehörenden Fremdquellen, Lizenztexte
-und Hinweise stehen unter
-[Fremdquellen v1.0](https://github.com/Projekt-Codex/SNT-CODEX/releases/tag/fremdquellen-v1.0).
+Enthaltene Drittanbieterkomponenten unterliegen ihren jeweiligen Lizenzen. Die zugehörigen Lizenztexte und Urheberrechtshinweise werden mitgeliefert.
 
-Dieser Quellenstand wird für weitere Codex-Versionen
-wiederverwendet, solange die enthaltenen Fremdkomponenten
-unverändert bleiben.
+Die entsprechenden Fremdquellen, Lizenztexte und Hinweise stehen unter [Fremdquellen v1.0](https://github.com/Projekt-Codex/SNT-CODEX/releases/tag/fremdquellen-v1.0) zur Verfügung. Dieser Quellenstand gilt für alle Versionen mit unveränderten Drittanbieterkomponenten.
 
-## Lizenz und Fremdkomponenten
-
-Der eigene Programmquellcode wird nicht öffentlich bereitgestellt.
-
-Für die Nutzung gelten die mitgelieferten Nutzungsbedingungen.
-
-Enthaltene Drittanbieterkomponenten unterliegen ihren jeweiligen
-Lizenzen. Zugehörige Lizenztexte und Urheberrechtshinweise werden
-mitgeliefert; Informationen und Archive zu den Fremdquellen sind
-über den oben genannten Quellenstand zugänglich.
 
 
