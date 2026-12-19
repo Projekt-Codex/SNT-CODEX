@@ -81,17 +81,9 @@ beschriebenen Entwicklungsstand berücksichtigen.
 
 ## Entwicklungsstand
 
-**Status: Alpha – Entwicklungs- und Testphase**
+SNT C.O.D.E.X. befindet sich aktuell in der Alpha-Phase. Das Projekt wächst mit der täglichen Nutzung, neuen Ideen und den Erfahrungen aus der Praxis.
 
-SNT C.O.D.E.X. ist ein privates Hobbyprojekt und wird im Alltag
-erprobt und weiterentwickelt. Dabei tauchen Fehler auf, Abläufe
-werden angepasst und neue Ideen ausprobiert.
-
-Die KI kann Angaben falsch erkennen oder Dokumente unpassend
-einordnen. Ihre Vorschläge müssen deshalb vor der Archivierung
-geprüft werden.
-
-Auch die Oberfläche und einzelne Funktionen sind noch in Arbeit.
+Fehlermeldungen, Anregungen und Verbesserungsvorschläge sind jederzeit willkommen.
 
 ## Fremdsoftware und Quellen
 
@@ -116,8 +108,4 @@ Lizenzen. Zugehörige Lizenztexte und Urheberrechtshinweise werden
 mitgeliefert; Informationen und Archive zu den Fremdquellen sind
 über den oben genannten Quellenstand zugänglich.
 
----
 
-<p align="center">
-  Ein privates Hobbyprojekt.
-</p>
