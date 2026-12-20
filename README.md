@@ -61,7 +61,7 @@ Screenshots der verschiedenen Oberflächen folgen.
 ## Download
 
 <!-- downloads:start -->
-| [![Desktop herunterladen](./download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.64/SNT_Codex_Alpha_0_26_64_Setup.exe) | [![Mobile Server herunterladen](./download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
+| [![Desktop herunterladen](./assets/download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.64/SNT_Codex_Alpha_0_26_64_Setup.exe) | [![Mobile Server herunterladen](./assets/download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
 | :---: | :---: |
 | **Alpha 0.26.64 · 329,69 MB** | **Alpha 0.4.19 · 48,60 MB** |
 | Hauptanwendung für dein Dokumentenarchiv. Der Scanserver fürs Smartphone ist bereits integriert. | Optional für einen dauerhaft laufenden Windows-PC oder Windows-Heimserver. Nimmt Scans auch bei geschlossener Desktop-App an. |
