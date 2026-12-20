@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Downloadbereich aktualisieren
+      - name: Downloadlinks und Versionsangaben aktualisieren
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
@@ -27,21 +27,26 @@ jobs:
           import re
           import subprocess
 
+          # ==========================================
           # GitHub-Repository
+          # ==========================================
+
           repo = os.environ["GITHUB_REPOSITORY"]
           api = f"repos/{repo}"
 
-          # Bilddateien
-          desktop_image = "./assets/download-desktop.png"
-          mobile_image = "./assets/download-mobile-server.png"
-
+          # ==========================================
           # GitHub-API aufrufen
+          # ==========================================
+
           def get(path):
               return json.loads(
                   subprocess.check_output(["gh", "api", api + path])
               )
 
-          # Veröffentlichte Versionen ermitteln
+          # ==========================================
+          # Aktuelle Programmversionen ermitteln
+          # ==========================================
+
           best = {}
           page = 1
 
@@ -55,7 +60,7 @@ jobs:
                   if release["draft"] or release["prerelease"]:
                       continue
 
-                  # Nur Desktop- und Server-Versionen berücksichtigen
+                  # Nur Desktop- und Server-Versionen erkennen
                   match = re.fullmatch(
                       r"(server-v|v?)([0-9]+\.[0-9]+\.[0-9]+)",
                       tag
@@ -68,7 +73,7 @@ jobs:
                   version = match[2]
                   key = tuple(map(int, version.split(".")))
 
-                  # Erwarteten Dateinamen zusammensetzen
+                  # Erwarteten Setup-Dateinamen erstellen
                   part = "Mobile_Server_" if server else ""
                   digits = version.replace(".", "_")
                   name = f"SNT_Codex_{part}Alpha_{digits}_Setup.exe"
@@ -84,10 +89,13 @@ jobs:
                       if asset["browser_download_url"] != url:
                           continue
 
-                      if asset["state"] != "uploaded" or asset["size"] <= 0:
+                      if asset["state"] != "uploaded":
                           continue
 
-                      # Jeweils die höchste Versionsnummer verwenden
+                      if asset["size"] <= 0:
+                          continue
+
+                      # Höchste verfügbare Version verwenden
                       if server not in best or key > best[server][0]:
 
                           size = f"{asset['size']/1000000:.2f}"
@@ -104,72 +112,123 @@ jobs:
 
               page += 1
 
-          # Sicherheitsprüfung
+          # ==========================================
+          # Vollständigkeit überprüfen
+          # ==========================================
+
           if len(best) != 2:
               raise SystemExit(
                   "Mindestens ein Setup fehlt. README bleibt unverändert."
               )
 
-          # Desktop und Server getrennt zuordnen
-          _, desktop, desktop_info = best[False]
-          _, mobile, mobile_info = best[True]
+          _, desktop_url, desktop_info = best[False]
+          _, mobile_url, mobile_info = best[True]
 
-          # Beschreibung der Anwendungen
-          desktop_text = (
-              "Hauptanwendung für dein Dokumentenarchiv. "
-              "Der Scanserver fürs Smartphone ist bereits integriert."
-          )
-
-          mobile_text = (
-              "Optional für einen dauerhaft laufenden Windows-PC "
-              "oder Windows-Heimserver. Nimmt Scans auch bei "
-              "geschlossener Desktop-App an."
-          )
-
-          # Download-Buttons erstellen
-          desktop_button = (
-              f"[![Desktop herunterladen]({desktop_image})]({desktop})"
-          )
-
-          mobile_button = (
-              f"[![Mobile Server herunterladen]({mobile_image})]({mobile})"
-          )
-
-          # Downloadbereich für die README erstellen
-          block = "\n".join([
-              "<!-- downloads:start -->",
-              f"| {desktop_button} | {mobile_button} |",
-              "| :---: | :---: |",
-              f"| **{desktop_info}** | **{mobile_info}** |",
-              f"| {desktop_text} | {mobile_text} |",
-              "",
-              f"[Alle Versionen und Versionshinweise](https://github.com/{repo}/releases)",
-              "<!-- downloads:end -->"
-          ])
-
+          # ==========================================
           # Aktuelle README laden
+          # ==========================================
+
           path = "/contents/README.md"
           doc = get(path + "?ref=main")
 
           old = base64.b64decode(doc["content"]).decode("utf-8")
 
-          # Ausschließlich den Downloadbereich ersetzen
-          pattern = r"<!-- downloads:start -->.*?<!-- downloads:end -->"
+          # ==========================================
+          # Markierten Downloadbereich suchen
+          # ==========================================
 
-          if len(re.findall(pattern, old, re.S)) != 1:
+          start = "<!-- downloads:start -->"
+          end = "<!-- downloads:end -->"
+
+          if old.count(start) != 1 or old.count(end) != 1:
               raise SystemExit(
-                  "Downloadbereich nicht eindeutig. README bleibt unverändert."
+                  "Downloadmarkierungen fehlen oder sind mehrfach vorhanden."
               )
 
-          new = re.sub(pattern, lambda _: block, old, flags=re.S)
+          before, _, remaining = old.partition(start)
+          block, separator, after = remaining.partition(end)
 
-          # Änderungen nur bei Bedarf speichern
+          if not separator:
+              raise SystemExit("Ungültige Reihenfolge der Downloadmarkierungen.")
+
+          # ==========================================
+          # Ausschließlich Downloadlinks aktualisieren
+          # ==========================================
+
+          def update_link(text, image, url):
+              pattern = (
+                  r"(\[!\[[^\]]*\]\("
+                  + re.escape(image)
+                  + r"\)\]\()([^)]+)(\))"
+              )
+
+              result, count = re.subn(
+                  pattern,
+                  lambda m: m[1] + url + m[3],
+                  text
+              )
+
+              if count != 1:
+                  raise SystemExit(
+                      f"Downloadbutton nicht eindeutig gefunden: {image}"
+                  )
+
+              return result
+
+          block = update_link(
+              block,
+              "./assets/download-desktop.png",
+              desktop_url
+          )
+
+          block = update_link(
+              block,
+              "./assets/download-mobile-server.png",
+              mobile_url
+          )
+
+          # ==========================================
+          # Versionsnummern und Dateigrößen aktualisieren
+          # ==========================================
+
+          version_pattern = (
+              r"^\|[ \t]*\*\*Alpha \d+\.\d+\.\d+ · [\d,.]+ MB\*\*"
+              r"[ \t]*\|[ \t]*\*\*Alpha \d+\.\d+\.\d+ · [\d,.]+ MB\*\*"
+              r"[ \t]*\|[ \t]*(?=\r?$)"
+          )
+
+          version_line = (
+              f"| **{desktop_info}** | **{mobile_info}** |"
+          )
+
+          block, count = re.subn(
+              version_pattern,
+              lambda _: version_line,
+              block,
+              flags=re.MULTILINE
+          )
+
+          if count != 1:
+              raise SystemExit(
+                  "Versionszeile nicht eindeutig gefunden."
+              )
+
+          # ==========================================
+          # README zusammensetzen
+          # ==========================================
+
+          new = before + start + block + end + after
+
+          # ==========================================
+          # Änderungen bei Bedarf speichern
+          # ==========================================
+
           if new != old:
 
               data = dict(
                   branch="main",
                   sha=doc["sha"],
-                  message="Downloadlinks aktualisieren",
+                  message="Downloadlinks und Versionsangaben aktualisieren",
                   content=base64.b64encode(
                       new.encode("utf-8")
                   ).decode()
@@ -192,6 +251,9 @@ jobs:
           else:
               print("Alle Downloads sind bereits aktuell.")
 
+          # ==========================================
           # Ergebnis anzeigen
+          # ==========================================
+
           print("Desktop:", desktop_info)
           print("Mobile Server:", mobile_info)
