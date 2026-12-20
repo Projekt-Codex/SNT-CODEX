@@ -1,5 +1,6 @@
 name: Downloads aktualisieren
 
+# Automatisch bei Veröffentlichung oder manuell starten
 on:
   release:
     types: [published]
@@ -20,95 +21,177 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
-          import base64, json, os, re, subprocess
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
 
+          # GitHub-Repository
           repo = os.environ["GITHUB_REPOSITORY"]
           api = f"repos/{repo}"
 
-          def get(path):
-              return json.loads(subprocess.check_output(["gh", "api", api + path]))
+          # Bilddateien
+          desktop_image = "./assets/download-desktop.png"
+          mobile_image = "./assets/download-mobile-server.png"
 
+          # GitHub-API aufrufen
+          def get(path):
+              return json.loads(
+                  subprocess.check_output(["gh", "api", api + path])
+              )
+
+          # Veröffentlichte Versionen ermitteln
           best = {}
           page = 1
 
           while True:
               batch = get(f"/releases?per_page=100&page={page}")
 
-              for r in batch:
-                  tag = r["tag_name"]
-                  m = re.fullmatch(r"(server-v|v?)([0-9]+\.[0-9]+\.[0-9]+)", tag)
+              for release in batch:
+                  tag = release["tag_name"]
 
-                  if not m or r["draft"] or r["prerelease"]:
+                  # Entwürfe und Pre-Releases ignorieren
+                  if release["draft"] or release["prerelease"]:
                       continue
 
-                  server = m[1] == "server-v"
-                  version = m[2]
+                  # Nur Desktop- und Server-Versionen berücksichtigen
+                  match = re.fullmatch(
+                      r"(server-v|v?)([0-9]+\.[0-9]+\.[0-9]+)",
+                      tag
+                  )
+
+                  if not match:
+                      continue
+
+                  server = match[1] == "server-v"
+                  version = match[2]
                   key = tuple(map(int, version.split(".")))
 
+                  # Erwarteten Dateinamen zusammensetzen
                   part = "Mobile_Server_" if server else ""
-                  name = f"SNT_Codex_{part}Alpha_{version.replace('.', '_')}_Setup.exe"
+                  digits = version.replace(".", "_")
+                  name = f"SNT_Codex_{part}Alpha_{digits}_Setup.exe"
+
+                  # Direkten Downloadlink erstellen
                   url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
 
-                  for a in r["assets"]:
-                      if a["name"] != name or a["browser_download_url"] != url:
+                  for asset in release["assets"]:
+
+                      if asset["name"] != name:
                           continue
 
-                      if a["state"] != "uploaded" or a["size"] <= 0:
+                      if asset["browser_download_url"] != url:
                           continue
 
+                      if asset["state"] != "uploaded" or asset["size"] <= 0:
+                          continue
+
+                      # Jeweils die höchste Versionsnummer verwenden
                       if server not in best or key > best[server][0]:
-                          size = f"{a['size']/1000000:.2f}".replace(".", ",")
-                          best[server] = (key, url, f"Alpha {version} · {size} MB")
+
+                          size = f"{asset['size']/1000000:.2f}"
+                          size = size.replace(".", ",")
+
+                          best[server] = (
+                              key,
+                              url,
+                              f"Alpha {version} · {size} MB"
+                          )
 
               if len(batch) < 100:
                   break
 
               page += 1
 
+          # Sicherheitsprüfung
           if len(best) != 2:
-              raise SystemExit("Mindestens ein Setup fehlt. README bleibt unverändert.")
+              raise SystemExit(
+                  "Mindestens ein Setup fehlt. README bleibt unverändert."
+              )
 
-          _, desktop, d = best[False]
-          _, mobile, s = best[True]
+          # Desktop und Server getrennt zuordnen
+          _, desktop, desktop_info = best[False]
+          _, mobile, mobile_info = best[True]
 
-          block = f"""<!-- downloads:start -->
-          | [![Desktop herunterladen](./download-desktop.png)]({desktop}) | [![Mobile Server herunterladen](./download-mobile-server.png)]({mobile}) |
-          | :---: | :---: |
-          | **{d}** | **{s}** |
-          | Hauptanwendung für dein Dokumentenarchiv. Der Scanserver fürs Smartphone ist bereits integriert. | Optional für einen dauerhaft laufenden Windows-PC oder Windows-Heimserver. Nimmt Scans auch bei geschlossener Desktop-App an. |
+          # Beschreibung der Anwendungen
+          desktop_text = (
+              "Hauptanwendung für dein Dokumentenarchiv. "
+              "Der Scanserver fürs Smartphone ist bereits integriert."
+          )
 
-          [Alle Versionen und Versionshinweise](https://github.com/{repo}/releases)
-          <!-- downloads:end -->"""
+          mobile_text = (
+              "Optional für einen dauerhaft laufenden Windows-PC "
+              "oder Windows-Heimserver. Nimmt Scans auch bei "
+              "geschlossener Desktop-App an."
+          )
 
+          # Download-Buttons erstellen
+          desktop_button = (
+              f"[![Desktop herunterladen]({desktop_image})]({desktop})"
+          )
+
+          mobile_button = (
+              f"[![Mobile Server herunterladen]({mobile_image})]({mobile})"
+          )
+
+          # Downloadbereich für die README erstellen
+          block = "\n".join([
+              "<!-- downloads:start -->",
+              f"| {desktop_button} | {mobile_button} |",
+              "| :---: | :---: |",
+              f"| **{desktop_info}** | **{mobile_info}** |",
+              f"| {desktop_text} | {mobile_text} |",
+              "",
+              f"[Alle Versionen und Versionshinweise](https://github.com/{repo}/releases)",
+              "<!-- downloads:end -->"
+          ])
+
+          # Aktuelle README laden
           path = "/contents/README.md"
           doc = get(path + "?ref=main")
-          old = base64.b64decode(doc["content"]).decode()
 
+          old = base64.b64decode(doc["content"]).decode("utf-8")
+
+          # Ausschließlich den Downloadbereich ersetzen
           pattern = r"<!-- downloads:start -->.*?<!-- downloads:end -->"
 
-          if "<!-- downloads:" not in old:
-              pattern = r"(?<=## Download\n\n)Aktuelle Testversionen und die zugehörigen Versionshinweise\nfindest du unter \[Releases\]\(https://github\.com/Projekt-Codex/SNT-CODEX/releases\)\."
-
           if len(re.findall(pattern, old, re.S)) != 1:
-              raise SystemExit("Downloadbereich nicht eindeutig. README bleibt unverändert.")
+              raise SystemExit(
+                  "Downloadbereich nicht eindeutig. README bleibt unverändert."
+              )
 
           new = re.sub(pattern, lambda _: block, old, flags=re.S)
 
+          # Änderungen nur bei Bedarf speichern
           if new != old:
+
               data = dict(
                   branch="main",
                   sha=doc["sha"],
                   message="Downloadlinks aktualisieren",
-                  content=base64.b64encode(new.encode()).decode()
+                  content=base64.b64encode(
+                      new.encode("utf-8")
+                  ).decode()
               )
 
               subprocess.run(
-                  ["gh", "api", "--method", "PUT", api + path, "--input", "-"],
+                  [
+                      "gh", "api",
+                      "--method", "PUT",
+                      api + path,
+                      "--input", "-"
+                  ],
                   input=json.dumps(data).encode(),
                   check=True,
                   stdout=subprocess.DEVNULL
               )
 
               print("Downloadbereich erfolgreich aktualisiert.")
+
           else:
               print("Alle Downloads sind bereits aktuell.")
+
+          # Ergebnis anzeigen
+          print("Desktop:", desktop_info)
+          print("Mobile Server:", mobile_info)
