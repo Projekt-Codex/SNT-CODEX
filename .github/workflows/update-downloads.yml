@@ -1,0 +1,114 @@
+name: Downloads aktualisieren
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: readme-downloads
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Downloadbereich aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          api = f"repos/{repo}"
+
+          def get(path):
+              return json.loads(subprocess.check_output(["gh", "api", api + path]))
+
+          best = {}
+          page = 1
+
+          while True:
+              batch = get(f"/releases?per_page=100&page={page}")
+
+              for r in batch:
+                  tag = r["tag_name"]
+                  m = re.fullmatch(r"(server-v|v?)([0-9]+\.[0-9]+\.[0-9]+)", tag)
+
+                  if not m or r["draft"] or r["prerelease"]:
+                      continue
+
+                  server = m[1] == "server-v"
+                  version = m[2]
+                  key = tuple(map(int, version.split(".")))
+
+                  part = "Mobile_Server_" if server else ""
+                  name = f"SNT_Codex_{part}Alpha_{version.replace('.', '_')}_Setup.exe"
+                  url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
+
+                  for a in r["assets"]:
+                      if a["name"] != name or a["browser_download_url"] != url:
+                          continue
+
+                      if a["state"] != "uploaded" or a["size"] <= 0:
+                          continue
+
+                      if server not in best or key > best[server][0]:
+                          size = f"{a['size']/1000000:.2f}".replace(".", ",")
+                          best[server] = (key, url, f"Alpha {version} · {size} MB")
+
+              if len(batch) < 100:
+                  break
+
+              page += 1
+
+          if len(best) != 2:
+              raise SystemExit("Mindestens ein Setup fehlt. README bleibt unverändert.")
+
+          _, desktop, d = best[False]
+          _, mobile, s = best[True]
+
+          block = f"""<!-- downloads:start -->
+          | [![Desktop herunterladen](./download-desktop.png)]({desktop}) | [![Mobile Server herunterladen](./download-mobile-server.png)]({mobile}) |
+          | :---: | :---: |
+          | **{d}** | **{s}** |
+          | Hauptanwendung für dein Dokumentenarchiv. Der Scanserver fürs Smartphone ist bereits integriert. | Optional für einen dauerhaft laufenden Windows-PC oder Windows-Heimserver. Nimmt Scans auch bei geschlossener Desktop-App an. |
+
+          [Alle Versionen und Versionshinweise](https://github.com/{repo}/releases)
+          <!-- downloads:end -->"""
+
+          path = "/contents/README.md"
+          doc = get(path + "?ref=main")
+          old = base64.b64decode(doc["content"]).decode()
+
+          pattern = r"<!-- downloads:start -->.*?<!-- downloads:end -->"
+
+          if "<!-- downloads:" not in old:
+              pattern = r"(?<=## Download\n\n)Aktuelle Testversionen und die zugehörigen Versionshinweise\nfindest du unter \[Releases\]\(https://github\.com/Projekt-Codex/SNT-CODEX/releases\)\."
+
+          if len(re.findall(pattern, old, re.S)) != 1:
+              raise SystemExit("Downloadbereich nicht eindeutig. README bleibt unverändert.")
+
+          new = re.sub(pattern, lambda _: block, old, flags=re.S)
+
+          if new != old:
+              data = dict(
+                  branch="main",
+                  sha=doc["sha"],
+                  message="Downloadlinks aktualisieren",
+                  content=base64.b64encode(new.encode()).decode()
+              )
+
+              subprocess.run(
+                  ["gh", "api", "--method", "PUT", api + path, "--input", "-"],
+                  input=json.dumps(data).encode(),
+                  check=True,
+                  stdout=subprocess.DEVNULL
+              )
+
+              print("Downloadbereich erfolgreich aktualisiert.")
+          else:
+              print("Alle Downloads sind bereits aktuell.")
