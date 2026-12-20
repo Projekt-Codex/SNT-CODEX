@@ -62,9 +62,9 @@ Mobile Scans werden über den eingerichteten Scanserver übertragen.
 ## Download
 
 <!-- downloads:start -->
-| [![Desktop herunterladen](./assets/download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.64/SNT_Codex_Alpha_0_26_64_Setup.exe) | [![Mobile Server herunterladen](./assets/download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
+| [![Desktop herunterladen](./assets/download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.65/SNT_Codex_Alpha_0_26_65_Setup.exe) | [![Mobile Server herunterladen](./assets/download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
 | :---: | :---: |
-| **Alpha 0.26.64 · 329,69 MB** | **Alpha 0.4.19 · 48,60 MB** |
+| **Alpha 0.26.65 · 329,70 MB** | **Alpha 0.4.19 · 48,60 MB** |
 | Hauptanwendung zur Dokumentenverwaltung und Archivierung mit integriertem Scanserver. | Optionaler Scanserver für dauerhaft laufende Windows-Rechner und Heimserver. |
 
 [Alle Versionen und Versionshinweise](https://github.com/Projekt-Codex/SNT-CODEX/releases)
