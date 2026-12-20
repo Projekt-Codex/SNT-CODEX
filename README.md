@@ -1,14 +1,10 @@
-<p align="center">
+<div align="center">
   <img src="./assets/logo.png" width="100%" alt="SNT C.O.D.E.X.">
-</p>
-
-<h3 align="center">
-  Ein Hobbyprojekt für weniger Papierchaos
-</h3>
-
-<p align="center">
-  Vom Schreibtischstapel zur durchsuchbaren Ablage.
-</p>
+  <br>
+  <strong>Ein Hobbyprojekt für weniger Papierchaos</strong>
+  <br>
+  <sub>Vom Schreibtischstapel zur durchsuchbaren Ablage.</sub>
+</div>
 
 ---
 
