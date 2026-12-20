@@ -5,7 +5,6 @@
   <br>
   Vom Schreibtischstapel zur durchsuchbaren Ablage.
 </div>
-
 ---
 
 ## Über SNT C.O.D.E.X.
