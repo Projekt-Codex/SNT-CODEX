@@ -3,7 +3,7 @@
   <br>
   <strong>Ein Hobbyprojekt für weniger Papierchaos</strong>
   <br>
-  <sub>Vom Schreibtischstapel zur durchsuchbaren Ablage.</sub>
+  Vom Schreibtischstapel zur durchsuchbaren Ablage.
 </div>
 
 ---
