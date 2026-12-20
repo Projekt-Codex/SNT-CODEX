@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.png" width="100%" alt="SNT C.O.D.E.X.">
+  <img src="./assets/logo.png" width="100%" alt="SNT C.O.D.E.X.">
 </p>
 
 <h3 align="center">
