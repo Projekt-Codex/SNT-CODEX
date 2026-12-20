@@ -33,21 +33,10 @@ Meine Dokumente bleiben als gewöhnliche PDF-Dateien direkt zugänglich.
 - **Duplikaterkennung** – Prüfung auf bereits vorhandene Dokumente vor der Archivierung.
 - **Datensicherung** – Sichern und Wiederherstellen des Archivs.
 
-## Download
-
-<!-- downloads:start -->
-| [![Desktop herunterladen](./assets/download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.64/SNT_Codex_Alpha_0_26_64_Setup.exe) | [![Mobile Server herunterladen](./assets/download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
-| :---: | :---: |
-| **Alpha 0.26.64 · 329,69 MB** | **Alpha 0.4.19 · 48,60 MB** |
-| Hauptanwendung für dein Dokumentenarchiv. Der Scanserver fürs Smartphone ist bereits integriert. | Optional für einen dauerhaft laufenden Windows-PC oder Windows-Heimserver. Nimmt Scans auch bei geschlossener Desktop-App an. |
-
-[Alle Versionen und Versionshinweise](https://github.com/Projekt-Codex/SNT-CODEX/releases)
-<!-- downloads:end -->
-
 ---
 
 <details>
-<summary><strong>Deine Daten bleiben bei dir</strong></summary>
+<summary><strong>🔒 Deine Daten bleiben bei dir</strong></summary>
 
 Die Verarbeitung deiner Dokumente und die KI-Analyse erfolgen lokal
 auf deinem Rechner. Deine Dokumente werden dabei nicht an externe
@@ -63,6 +52,25 @@ Updatesuche und gegebenenfalls den E-Mail-Import verwendet.
 Mobile Scans werden über den eingerichteten Scanserver übertragen.
 
 </details>
+
+<p align="center">
+  <strong>Lokale Verarbeitung · Lokale KI · Keine Cloud-Pflicht</strong>
+</p>
+
+---
+
+## Download
+
+<!-- downloads:start -->
+| [![Desktop herunterladen](./assets/download-desktop.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/0.26.64/SNT_Codex_Alpha_0_26_64_Setup.exe) | [![Mobile Server herunterladen](./assets/download-mobile-server.png)](https://github.com/Projekt-Codex/SNT-CODEX/releases/download/server-v0.4.19/SNT_Codex_Mobile_Server_Alpha_0_4_19_Setup.exe) |
+| :---: | :---: |
+| **Alpha 0.26.64 · 329,69 MB** | **Alpha 0.4.19 · 48,60 MB** |
+| Hauptanwendung zur Dokumentenverwaltung und Archivierung mit integriertem Scanserver. | Optionaler Scanserver für dauerhaft laufende Windows-Rechner und Heimserver. |
+
+[Alle Versionen und Versionshinweise](https://github.com/Projekt-Codex/SNT-CODEX/releases)
+<!-- downloads:end -->
+
+---
 
 <details>
 <summary><strong>Screenshots</strong></summary>
